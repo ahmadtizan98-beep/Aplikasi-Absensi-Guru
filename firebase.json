@@ -1,0 +1,11 @@
+{
+  "firestore": {
+    "database": "ai-studio-android-absensig-954873f4-7e66-4d1b-9c0e-b9339713b97a",
+    "rules": "firestore.rules"
+  },
+  "emulators": {
+    "firestore": {
+      "port": 8085
+    }
+  }
+}

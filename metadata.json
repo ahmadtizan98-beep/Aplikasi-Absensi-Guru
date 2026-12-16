@@ -1,0 +1,6 @@
+{
+  "name": "Absensi Guru",
+  "description": "Aplikasi Absensi Guru SMP IT Al-Hidayah Mancak dengan selfie kamera depan, lokasi GPS otomatis, barcode absen, dan integrasi WhatsApp serta Google Spreadsheet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

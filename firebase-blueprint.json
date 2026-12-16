@@ -1,0 +1,81 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile for teachers and administrators of SMP IT Al-Hidayah Mancak",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "teacher"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "displayName", "role", "createdAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Verified teacher attendance record with selfie, GPS, and timestamp",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "teacherNip": { "type": "string" },
+        "type": { "type": "string", "enum": ["MASUK", "PULANG"] },
+        "formattedDate": { "type": "string" },
+        "formattedTime": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "distanceMeters": { "type": "number" },
+        "isWithinRadius": { "type": "boolean" },
+        "locationStatus": { "type": "string" },
+        "locationAddress": { "type": "string" },
+        "photoBase64Thumbnail": { "type": "string" },
+        "barcodeToken": { "type": "string" },
+        "statusAttendance": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "teacherName", "type", "formattedDate", "formattedTime", "statusAttendance", "createdAt"]
+    },
+    "SchoolConfig": {
+      "title": "SchoolConfig",
+      "description": "Global school geofencing, hours, and integration settings",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string" },
+        "schoolAddress": { "type": "string" },
+        "targetLatitude": { "type": "number" },
+        "targetLongitude": { "type": "number" },
+        "radiusMeters": { "type": "number" },
+        "workStartHour": { "type": "number" },
+        "workStartMinute": { "type": "number" },
+        "lateToleranceMinutes": { "type": "number" },
+        "workEndHour": { "type": "number" },
+        "workEndMinute": { "type": "number" },
+        "adminWhatsApp": { "type": "string" },
+        "gasWebhookUrl": { "type": "string" },
+        "dailyAttendanceToken": { "type": "string" },
+        "requireBarcode": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolName", "targetLatitude", "targetLongitude", "radiusMeters"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Registered user profile records"
+    },
+    "/attendance_records/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Cloud attendance records for teachers"
+    },
+    "/school_config/{configId}": {
+      "schema": { "$ref": "#/entities/SchoolConfig" },
+      "description": "Global school settings and geofence coordinates"
+    }
+  }
+}

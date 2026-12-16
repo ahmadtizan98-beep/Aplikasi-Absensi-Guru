@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Absensi Guru</string>
+    <string name="school_name">SMP IT Al-Hidayah Mancak</string>
+    <string name="school_subtitle">Sistem Absensi Selfie GPS &amp; Barcode</string>
+    <string name="btn_clock_in">Absen Masuk</string>
+    <string name="btn_clock_out">Absen Pulang</string>
+    <string name="btn_take_selfie">Ambil Foto Selfie</string>
+    <string name="btn_scan_qr">Scan Barcode / QR</string>
+    <string name="btn_send_wa">Kirim ke WhatsApp</string>
+    <string name="tab_attendance">Absensi</string>
+    <string name="tab_history">Riwayat</string>
+    <string name="tab_admin">Kelola Data</string>
+    <string name="tab_settings">Pengaturan</string>
+</resources>
